@@ -20,7 +20,24 @@
   <body>
     <header class="site-header">
       <a class="logo" href="index.html">Larissa<span>.</span></a>
-      <nav class="site-nav" aria-label="Main">
+      <button
+        class="menu-button"
+        type="button"
+        commandfor="site-nav"
+        command="toggle-popover"
+        aria-label="Menu"
+      >
+        <span class="menu-icon"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" popover aria-label="Main">
+        <button
+          class="close-button"
+          type="button"
+          commandfor="site-nav"
+          command="hide-popover"
+        >
+          Close
+        </button>
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html" aria-current="page">About</a></li>

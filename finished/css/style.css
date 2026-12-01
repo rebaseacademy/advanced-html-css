@@ -43,6 +43,9 @@
   --radius: 1rem;
   --border: 2px solid var(--color-ink);
   --shadow: 6px 6px 0 var(--color-ink);
+
+  /* Motion: starts fast, ends slowly */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Base styles */
@@ -275,12 +278,14 @@ main {
     height: 3px;
     border-radius: 3px;
     background-color: var(--color-accent);
-    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-out);
   }
 
   &:hover::after,
   &[aria-current="page"]::after {
-    opacity: 1;
+    transform: scaleX(1);
   }
 }
 
@@ -355,4 +360,123 @@ main {
 ::selection {
   background-color: var(--color-highlight);
   color: var(--color-ink);
+}
+
+/* ==================================================
+   Step 2: Popover menu and transitions
+   ================================================== */
+
+/* Hamburger: one span for the middle line, ::before and ::after for the others */
+.menu-button {
+  padding: 0.85rem 0.6rem;
+  border: var(--border);
+  border-radius: 0.5rem;
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 1.5rem;
+  height: 3px;
+  border-radius: 3px;
+  background-color: var(--color-ink);
+}
+
+.menu-icon {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  &::before {
+    top: -0.5rem;
+  }
+
+  &::after {
+    top: 0.5rem;
+  }
+}
+
+/* On phones, the open menu is a panel on the right */
+.site-nav {
+  inset: 0 0 0 auto;
+  width: min(20rem, 85vw);
+  height: 100%;
+  margin: 0;
+  padding: var(--space-m);
+  border: 0;
+  border-left: var(--border);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+
+  ul {
+    flex-direction: column;
+    gap: var(--space-m);
+    font-size: 1.5rem;
+  }
+
+  &::backdrop {
+    background-color: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  }
+}
+
+.close-button {
+  display: block;
+  margin: 0 0 var(--space-l) auto;
+  padding: 0.4rem 1rem;
+  border: var(--border);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* On bigger screens, undo the popover styles: it's a normal nav again */
+@media (min-width: 48rem) {
+  .menu-button,
+  .close-button {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    position: static;
+    inset: auto;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+
+    ul {
+      flex-direction: row;
+      font-size: inherit;
+    }
+  }
+}
+
+/* Buttons move and change colour smoothly */
+.button {
+  transition:
+    transform 0.2s var(--ease-out),
+    background-color 0.2s;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.button-ghost:hover {
+  background-color: var(--color-highlight);
 }
