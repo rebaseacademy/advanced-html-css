@@ -50,8 +50,150 @@
     <main id="main">
       <section class="page-intro">
         <h1>Projects</h1>
-        <p>Things I have built so far, from Bash scripts to full websites.</p>
+        <p>
+          Things I have built so far, from Bash scripts to full websites. Hover
+          over a card, or tap it, to see more.
+        </p>
       </section>
+
+      <ul class="project-grid">
+        <li class="project-featured">
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: tapping the card must focus it, so it flips on touch screens -->
+          <article class="card" tabindex="0">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <img
+                  src="images/project-news.svg"
+                  alt="The Daily Mboa home page, laid out like a printed newspaper"
+                  width="640"
+                  height="400"
+                >
+                <div class="card-text">
+                  <h2>The Daily Mboa</h2>
+                  <p class="card-tag">Newspaper layout replica</p>
+                </div>
+              </div>
+              <div class="card-face card-back">
+                <p>
+                  A copy of a big newspaper's home page, built from a
+                  screenshot. My first real layout with CSS Grid: columns, thin
+                  rules between stories and a classic masthead.
+                </p>
+                <ul class="tech-list">
+                  <li>HTML</li>
+                  <li>CSS Grid</li>
+                  <li>Media queries</li>
+                </ul>
+                <p class="card-links">
+                  <a href="https://example.com/">Live site</a>
+                  <a href="https://github.com/">Code</a>
+                </p>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: tapping the card must focus it, so it flips on touch screens -->
+          <article class="card" tabindex="0">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <img
+                  src="images/project-saas.svg"
+                  alt="Flowdesk landing page with a big headline and a sign-up button"
+                  width="640"
+                  height="400"
+                >
+                <div class="card-text">
+                  <h2>Flowdesk</h2>
+                  <p class="card-tag">SaaS landing page</p>
+                </div>
+              </div>
+              <div class="card-face card-back">
+                <p>
+                  A one-page website for a made-up productivity app, built pixel
+                  by pixel from a Figma design.
+                </p>
+                <ul class="tech-list">
+                  <li>HTML</li>
+                  <li>Flexbox</li>
+                  <li>Figma</li>
+                </ul>
+                <p class="card-links">
+                  <a href="https://example.com/">Live site</a>
+                  <a href="https://github.com/">Code</a>
+                </p>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: tapping the card must focus it, so it flips on touch screens -->
+          <article class="card" tabindex="0">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <img
+                  src="images/project-cars.svg"
+                  alt="Kribi Rides car rental site showing cars for hire"
+                  width="640"
+                  height="400"
+                >
+                <div class="card-text">
+                  <h2>Kribi Rides</h2>
+                  <p class="card-tag">Five-page car rental site</p>
+                </div>
+              </div>
+              <div class="card-face card-back">
+                <p>
+                  Home, search, car details, payment and dashboard pages for a
+                  car rental company, all from one Figma file.
+                </p>
+                <ul class="tech-list">
+                  <li>HTML</li>
+                  <li>CSS Grid</li>
+                  <li>Flexbox</li>
+                </ul>
+                <p class="card-links">
+                  <a href="https://example.com/">Live site</a>
+                  <a href="https://github.com/">Code</a>
+                </p>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: tapping the card must focus it, so it flips on touch screens -->
+          <article class="card" tabindex="0">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <img
+                  src="images/project-bash.svg"
+                  alt="Terminal running a script that sorts files into folders"
+                  width="640"
+                  height="400"
+                >
+                <div class="card-text">
+                  <h2>Shell Helpers</h2>
+                  <p class="card-tag">Bash scripts</p>
+                </div>
+              </div>
+              <div class="card-face card-back">
+                <p>
+                  Small scripts that sort my Downloads folder and back up my
+                  projects. They taught me to love the terminal.
+                </p>
+                <ul class="tech-list">
+                  <li>Bash</li>
+                  <li>Git</li>
+                  <li>GitHub</li>
+                </ul>
+                <p class="card-links">
+                  <a href="https://github.com/">Code</a>
+                </p>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ul>
     </main>
 
     <footer class="site-footer">

@@ -480,3 +480,180 @@ main {
 .button-ghost:hover {
   background-color: var(--color-highlight);
 }
+
+/* ==================================================
+   Step 3: Transforms, flip cards and container queries
+   ================================================== */
+
+/* A few 2D transforms around the site */
+.badge {
+  transform: rotate(-4deg);
+}
+
+.button:active {
+  transform: scale(0.95);
+}
+
+.page-intro h1::after {
+  content: "";
+  display: block;
+  width: 5rem;
+  height: 0.6rem;
+  margin-top: 0.75rem;
+  background-color: var(--color-highlight);
+  transform: skewX(-20deg);
+}
+
+/* Projects grid. Each cell is a container the card can measure */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-l);
+  margin: var(--space-l) 0 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    container-type: inline-size;
+  }
+}
+
+.project-featured {
+  grid-column: 1 / -1;
+}
+
+/* The card lifts on hover. perspective gives the flip its depth */
+.card {
+  border-radius: var(--radius);
+  perspective: 1000px;
+  transition: transform 0.3s var(--ease-out);
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-0.5rem);
+  }
+}
+
+.card-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease-out);
+}
+
+/* Flip on hover, and on focus for keyboards and touch screens */
+.card:hover .card-inner,
+.card:focus-within .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Both faces share one grid cell, so they sit on top of each other */
+.card-face {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+  backface-visibility: hidden;
+}
+
+.card-front img {
+  width: 100%;
+  border-bottom: var(--border);
+}
+
+.card-text {
+  padding: var(--space-m);
+
+  h2 {
+    margin-bottom: 0.25rem;
+    font-size: var(--text-h3);
+  }
+}
+
+.card-tag {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* The back starts turned around, so it faces us after the flip */
+.card-back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-s);
+  padding: var(--space-m);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  transform: rotateY(180deg);
+
+  p {
+    margin: 0;
+  }
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.1rem 0.75rem;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    font-size: var(--text-small);
+    font-weight: 700;
+  }
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m);
+
+  a {
+    font-weight: 700;
+    color: inherit;
+  }
+}
+
+/* When the card's column is wide, put the picture next to the text */
+@container (min-width: 36rem) {
+  .card-front {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+
+    img {
+      height: 100%;
+      object-fit: cover;
+      border-right: var(--border);
+      border-bottom: 0;
+    }
+  }
+
+  .card-text {
+    align-self: center;
+
+    h2 {
+      font-size: var(--text-h2);
+    }
+  }
+
+  .card-back {
+    padding: var(--space-l);
+    font-size: 1.25rem;
+  }
+}
+
+/* Less motion: no 3D spin, the faces switch instantly */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card-inner {
+    transition: none;
+  }
+}
