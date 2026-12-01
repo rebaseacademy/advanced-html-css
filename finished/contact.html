@@ -55,6 +55,100 @@
           I will reply within two days.
         </p>
       </section>
+
+      <div class="contact-layout">
+        <form class="contact-form" action="#">
+          <div class="field">
+            <label class="field-label" for="name">Your name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Amina Bello"
+              required
+              aria-describedby="name-error"
+            >
+            <p class="error" id="name-error">Please tell me your name.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="email">Email address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="amina@example.com"
+              required
+              aria-describedby="email-error"
+            >
+            <p class="error" id="email-error">
+              Please enter an email address like name@example.com.
+            </p>
+          </div>
+
+          <fieldset class="field">
+            <legend class="field-label">What is it about?</legend>
+            <label class="choice">
+              <input type="radio" name="topic" value="job" required>
+              A job
+            </label>
+            <label class="choice">
+              <input type="radio" name="topic" value="internship">
+              An internship
+            </label>
+            <label class="choice">
+              <input type="radio" name="topic" value="project">
+              A freelance project
+            </label>
+            <p class="error">Please choose one.</p>
+          </fieldset>
+
+          <div class="field">
+            <label class="field-label" for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              minlength="20"
+              placeholder="Tell me a little about it"
+              required
+              aria-describedby="message-error"
+            ></textarea>
+            <p class="error" id="message-error">
+              Please write at least 20 characters.
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="brief">
+              Attach a job description or project brief (optional)
+            </label>
+            <input id="brief" name="brief" type="file" accept=".pdf,.doc,.docx">
+          </div>
+
+          <label class="choice">
+            <input type="checkbox" name="updates">
+            Email me when you publish a new project
+          </label>
+
+          <button class="button" type="submit">Send message</button>
+        </form>
+
+        <aside class="contact-aside">
+          <h2>Other ways to reach me</h2>
+          <ul>
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+            <li><a href="https://github.com/">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+          </ul>
+          <p>
+            I live in Yaoundé, Cameroon. My time zone is West Africa Time
+            (UTC+1).
+          </p>
+        </aside>
+      </div>
     </main>
 
     <footer class="site-footer">
