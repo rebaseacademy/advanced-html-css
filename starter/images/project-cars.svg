@@ -1,0 +1,50 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="640"
+  height="400"
+  viewBox="0 0 640 400"
+>
+  <title>Car rental website screenshot placeholder</title>
+  <rect width="640" height="400" fill="#f1f4fb" />
+  <rect width="640" height="36" fill="#e9dfcc" />
+  <circle cx="22" cy="18" r="6" fill="#c2362b" />
+  <circle cx="42" cy="18" r="6" fill="#ffc93c" />
+  <circle cx="62" cy="18" r="6" fill="#1f7a4c" />
+  <rect x="32" y="56" width="280" height="140" rx="12" fill="#3563e9" />
+  <rect x="328" y="56" width="280" height="140" rx="12" fill="#54a6ff" />
+  <path
+    d="M60 92h120M60 112h90"
+    stroke="#fffdf8"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+  <path
+    d="M356 92h120M356 112h90"
+    stroke="#fffdf8"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+  <path d="M150 170q10-30 40-34h60q30 4 44 34z" fill="#fffdf8" />
+  <path d="M446 170q10-30 40-34h60q30 4 44 34z" fill="#fffdf8" />
+  <g fill="#fffdf8" stroke="#d5dcea" stroke-width="2">
+    <rect x="32" y="216" width="180" height="160" rx="12" />
+    <rect x="230" y="216" width="180" height="160" rx="12" />
+    <rect x="428" y="216" width="180" height="160" rx="12" />
+  </g>
+  <g fill="#90a3bf">
+    <path d="M62 300q8-24 32-27h46q24 3 34 27z" />
+    <path d="M260 300q8-24 32-27h46q24 3 34 27z" />
+    <path d="M458 300q8-24 32-27h46q24 3 34 27z" />
+  </g>
+  <path
+    d="M52 240h80M250 240h80M448 240h80"
+    stroke="#1a202c"
+    stroke-width="8"
+    stroke-linecap="round"
+  />
+  <g fill="#3563e9">
+    <rect x="132" y="340" width="64" height="22" rx="6" />
+    <rect x="330" y="340" width="64" height="22" rx="6" />
+    <rect x="528" y="340" width="64" height="22" rx="6" />
+  </g>
+</svg>

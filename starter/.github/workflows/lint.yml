@@ -1,0 +1,44 @@
+---
+name: Lint
+
+on: # yamllint disable-line rule:truthy
+  push: null
+  pull_request: null
+
+permissions: {}
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+
+    permissions:
+      # To clone the repository
+      contents: read
+      packages: read
+      # To post the results as a pull request comment
+      issues: write
+      pull-requests: write
+      # To report the result as a status check
+      statuses: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Super-Linter needs the full history to see which files changed
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Super-Linter
+        uses: super-linter/super-linter/slim@2da136927bd4a73596db63044b504547c62cb854 # v9.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Biome lints and formats our CSS and formats our HTML.
+          # Switch off the tools that would do the same job a second time.
+          VALIDATE_CSS: false
+          VALIDATE_CSS_PRETTIER: false
+          VALIDATE_HTML_PRETTIER: false
+          VALIDATE_JSON_PRETTIER: false
+          # Skip node_modules and anything else in .gitignore
+          IGNORE_GITIGNORED_FILES: true

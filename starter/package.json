@@ -1,0 +1,12 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "description": "A four-page portfolio built with HTML and CSS only.",
+  "scripts": {
+    "check": "biome check --error-on-warnings .",
+    "format": "biome format --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.14"
+  }
+}

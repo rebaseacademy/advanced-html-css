@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-reference",
+  "private": true,
+  "description": "Reference code for the Advanced HTML & CSS class.",
+  "scripts": {
+    "check": "biome check --error-on-warnings .",
+    "format": "biome format --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.14"
+  }
+}
