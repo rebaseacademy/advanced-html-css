@@ -657,3 +657,105 @@ main {
     transition: none;
   }
 }
+
+/* ==================================================
+   Step 4: Dialogs, and animating things that appear
+   ================================================== */
+
+.details-button {
+  padding: 0.25rem 1rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* The dialog box and the dark layer behind it */
+.project-dialog {
+  width: min(40rem, 100% - 2rem);
+  padding: var(--space-xl) var(--space-l) var(--space-l);
+  border: var(--border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow);
+
+  img {
+    margin-bottom: var(--space-m);
+    border: var(--border);
+    border-radius: 0.5rem;
+  }
+
+  &::backdrop {
+    background-color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+  }
+}
+
+/* Reuse the Close button from step 2, in the top corner */
+.project-dialog .close-button {
+  display: block;
+  position: absolute;
+  top: var(--space-s);
+  right: var(--space-s);
+  margin: 0;
+}
+
+/* Closed: see-through and a little lower.
+   allow-discrete keeps it on screen until the closing animation ends */
+.project-dialog,
+.project-dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out),
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+}
+
+.project-dialog {
+  transform: translateY(2rem) scale(0.96);
+}
+
+/* Open: fully visible, in its normal place */
+.project-dialog[open],
+.project-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+.project-dialog[open] {
+  transform: none;
+}
+
+/* Where the opening animation starts from */
+@starting-style {
+  .project-dialog[open],
+  .project-dialog[open]::backdrop {
+    opacity: 0;
+  }
+
+  .project-dialog[open] {
+    transform: translateY(2rem) scale(0.96);
+  }
+}
+
+/* The same idea slides the phone menu in from the right */
+.site-nav:popover-open {
+  transition: transform 0.3s var(--ease-out);
+}
+
+@starting-style {
+  .site-nav:popover-open {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-dialog,
+  .project-dialog::backdrop,
+  .site-nav:popover-open {
+    transition: none;
+  }
+}

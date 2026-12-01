@@ -87,6 +87,14 @@
                 <p class="card-links">
                   <a href="https://example.com/">Live site</a>
                   <a href="https://github.com/">Code</a>
+                  <button
+                    class="details-button"
+                    type="button"
+                    commandfor="dialog-mboa"
+                    command="show-modal"
+                  >
+                    Details
+                  </button>
                 </p>
               </div>
             </div>
@@ -121,6 +129,14 @@
                 <p class="card-links">
                   <a href="https://example.com/">Live site</a>
                   <a href="https://github.com/">Code</a>
+                  <button
+                    class="details-button"
+                    type="button"
+                    commandfor="dialog-flowdesk"
+                    command="show-modal"
+                  >
+                    Details
+                  </button>
                 </p>
               </div>
             </div>
@@ -155,6 +171,14 @@
                 <p class="card-links">
                   <a href="https://example.com/">Live site</a>
                   <a href="https://github.com/">Code</a>
+                  <button
+                    class="details-button"
+                    type="button"
+                    commandfor="dialog-kribi"
+                    command="show-modal"
+                  >
+                    Details
+                  </button>
                 </p>
               </div>
             </div>
@@ -188,12 +212,133 @@
                 </ul>
                 <p class="card-links">
                   <a href="https://github.com/">Code</a>
+                  <button
+                    class="details-button"
+                    type="button"
+                    commandfor="dialog-shell"
+                    command="show-modal"
+                  >
+                    Details
+                  </button>
                 </p>
               </div>
             </div>
           </article>
         </li>
       </ul>
+
+      <dialog
+        id="dialog-mboa"
+        class="project-dialog"
+        aria-labelledby="dialog-mboa-title"
+      >
+        <button
+          class="close-button"
+          type="button"
+          commandfor="dialog-mboa"
+          command="close"
+        >
+          Close
+        </button>
+        <h2 id="dialog-mboa-title">The Daily Mboa</h2>
+        <img src="images/project-news.svg" alt="" width="640" height="400">
+        <p>
+          I rebuilt the home page of a famous newspaper from a single
+          screenshot, with no design file. The hardest part was the many columns
+          that change at every screen size, so I planned the grid on paper first
+          and then built it one section at a time.
+        </p>
+        <h3>What I learned</h3>
+        <ul>
+          <li>Plan a complex layout on paper before writing CSS.</li>
+          <li>Name the parts of a page with grid-template-areas.</li>
+          <li>Test a layout at many screen widths, not just mine.</li>
+        </ul>
+      </dialog>
+
+      <dialog
+        id="dialog-flowdesk"
+        class="project-dialog"
+        aria-labelledby="dialog-flowdesk-title"
+      >
+        <button
+          class="close-button"
+          type="button"
+          commandfor="dialog-flowdesk"
+          command="close"
+        >
+          Close
+        </button>
+        <h2 id="dialog-flowdesk-title">Flowdesk</h2>
+        <img src="images/project-saas.svg" alt="" width="640" height="400">
+        <p>
+          My first time working from a real Figma file. Instead of guessing, I
+          learned to read the exact spacing, font sizes and colours from the
+          design.
+        </p>
+        <h3>What I learned</h3>
+        <ul>
+          <li>Inspect a Figma design for sizes and colours.</li>
+          <li>Build button and card styles I can reuse.</li>
+          <li>Make a one-page site responsive with Flexbox.</li>
+        </ul>
+      </dialog>
+
+      <dialog
+        id="dialog-kribi"
+        class="project-dialog"
+        aria-labelledby="dialog-kribi-title"
+      >
+        <button
+          class="close-button"
+          type="button"
+          commandfor="dialog-kribi"
+          command="close"
+        >
+          Close
+        </button>
+        <h2 id="dialog-kribi-title">Kribi Rides</h2>
+        <img src="images/project-cars.svg" alt="" width="640" height="400">
+        <p>
+          Five pages that share one header, one footer and one stylesheet.
+          Keeping them all consistent taught me how to organise a bigger CSS
+          file.
+        </p>
+        <h3>What I learned</h3>
+        <ul>
+          <li>Share one stylesheet across several pages.</li>
+          <li>Build search and payment forms.</li>
+          <li>Work on a bigger project with Git branches.</li>
+        </ul>
+      </dialog>
+
+      <dialog
+        id="dialog-shell"
+        class="project-dialog"
+        aria-labelledby="dialog-shell-title"
+      >
+        <button
+          class="close-button"
+          type="button"
+          commandfor="dialog-shell"
+          command="close"
+        >
+          Close
+        </button>
+        <h2 id="dialog-shell-title">Shell Helpers</h2>
+        <img src="images/project-bash.svg" alt="" width="640" height="400">
+        <p>
+          Before I wrote any HTML, I learned the command line. These scripts
+          move files into the right folders and make dated backups of my
+          projects.
+        </p>
+        <h3>What I learned</h3>
+        <ul>
+          <li>Write and run Bash scripts.</li>
+          <li>Use variables, loops and conditions.</li>
+          <li>Save my work with Git and GitHub.</li>
+        </ul>
+      </dialog>
     </main>
 
     <footer class="site-footer">
