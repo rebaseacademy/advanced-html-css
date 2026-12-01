@@ -1,0 +1,198 @@
+/* ==================================================
+   Portfolio stylesheet
+   One file for all four pages. Each step of the
+   class adds a new section at the bottom.
+   ================================================== */
+
+/* ==================================================
+   Step 0: Setup
+   ================================================== */
+
+/* Design tokens: change these to re-theme the whole site */
+:root {
+  /* Colours */
+  --color-paper: #fbf5ea;
+  --color-surface: #fffdf8;
+  --color-line: #e9dfcc;
+  --color-ink: #1f1b16;
+  --color-muted: #5c5346;
+  --color-accent: #1f7a4c;
+  --color-on-accent: #fffdf8;
+  --color-highlight: #ffc93c;
+  --color-error: #b3261e;
+
+  /* Fonts */
+  --font-heading: "Bricolage Grotesque", "Arial Black", sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+
+  /* Font sizes: clamp(smallest, preferred, largest) */
+  --text-small: 0.875rem;
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+  --text-h1: clamp(2.5rem, 1.6rem + 4.5vw, 5rem);
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --space-xl: clamp(3rem, 2rem + 5vw, 6rem);
+
+  /* Shapes */
+  --radius: 1rem;
+  --border: 2px solid var(--color-ink);
+  --shadow: 6px 6px 0 var(--color-ink);
+}
+
+/* Base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  background-image: radial-gradient(var(--color-line) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-s);
+  font-family: var(--font-heading);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: var(--text-h1);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: var(--text-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+}
+
+p {
+  margin: 0 0 var(--space-s);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+/* Page width: 72rem at most, with a 1rem gap on each side on phones */
+.site-header,
+main,
+.site-footer {
+  width: min(72rem, 100% - 2rem);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+main {
+  padding: var(--space-xl) 0;
+}
+
+/* Header, written with nesting */
+.site-header {
+  position: sticky;
+  top: var(--space-s);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-m);
+  margin-top: var(--space-s);
+  padding: var(--space-xs) var(--space-m);
+  border: var(--border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+
+  .logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-ink);
+    text-decoration: none;
+
+    span {
+      color: var(--color-accent);
+    }
+  }
+}
+
+.site-nav {
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+}
+
+.page-intro {
+  max-width: 44rem;
+
+  p {
+    font-size: 1.25rem;
+    color: var(--color-muted);
+  }
+}
+
+/* Footer */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding: var(--space-m) 0 var(--space-l);
+  border-top: var(--border);
+  font-size: var(--text-small);
+
+  p {
+    margin: 0;
+  }
+
+  .social-links {
+    display: flex;
+    gap: var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+}

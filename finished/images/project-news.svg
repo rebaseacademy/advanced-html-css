@@ -1,0 +1,41 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="640"
+  height="400"
+  viewBox="0 0 640 400"
+>
+  <title>Newspaper layout screenshot placeholder</title>
+  <rect width="640" height="400" fill="#fffdf8" />
+  <rect width="640" height="36" fill="#e9dfcc" />
+  <circle cx="22" cy="18" r="6" fill="#c2362b" />
+  <circle cx="42" cy="18" r="6" fill="#ffc93c" />
+  <circle cx="62" cy="18" r="6" fill="#1f7a4c" />
+  <text
+    x="320"
+    y="92"
+    font-family="Georgia, serif"
+    font-size="40"
+    font-weight="700"
+    text-anchor="middle"
+    fill="#1f1b16"
+  >
+    The Daily Mboa
+  </text>
+  <path d="M40 112h560M40 118h560" stroke="#1f1b16" stroke-width="2" />
+  <rect x="40" y="136" width="300" height="150" fill="#d7c7a8" />
+  <path
+    d="M40 304h300M40 320h280M40 336h300M40 352h240"
+    stroke="#9b8f7c"
+    stroke-width="6"
+  />
+  <path
+    d="M366 136h234M366 152h234M366 168h200"
+    stroke="#1f1b16"
+    stroke-width="8"
+  />
+  <path
+    d="M366 196h234M366 210h234M366 224h234M366 238h180M366 266h234M366 280h234M366 294h210M366 322h234M366 336h234M366 350h160"
+    stroke="#9b8f7c"
+    stroke-width="5"
+  />
+</svg>
