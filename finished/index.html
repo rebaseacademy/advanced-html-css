@@ -18,6 +18,8 @@
     <link rel="stylesheet" href="css/style.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
       <a class="logo" href="index.html">Larissa<span>.</span></a>
       <button
@@ -83,6 +85,56 @@
           load fast, read well on a cheap phone and work with a keyboard.
         </p>
         <a class="text-link" href="about.html">More about me</a>
+      </section>
+
+      <section class="testimonials">
+        <h2>Kind words</h2>
+        <p>Scroll sideways to read more.</p>
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard users need to reach the scrolling area to scroll it -->
+        <ul class="carousel" tabindex="0" aria-label="Testimonials">
+          <li>
+            <figure class="testimonial">
+              <blockquote>
+                <p>
+                  Larissa asks great questions and never gives up on a bug. Her
+                  pull requests are some of the easiest I review.
+                </p>
+              </blockquote>
+              <figcaption>
+                <img src="images/avatar-1.svg" alt="" width="48" height="48">
+                <p><strong>Brice Tchoumi</strong> Mentor, coding bootcamp</p>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="testimonial">
+              <blockquote>
+                <p>
+                  We built a website together in one weekend. Larissa kept our
+                  CSS tidy and explained every change.
+                </p>
+              </blockquote>
+              <figcaption>
+                <img src="images/avatar-2.svg" alt="" width="48" height="48">
+                <p><strong>Aïcha Mohamadou</strong> Classmate</p>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="testimonial">
+              <blockquote>
+                <p>
+                  Larissa turned my old flyer into a simple website that my
+                  customers can read on their phones. Fast and friendly.
+                </p>
+              </blockquote>
+              <figcaption>
+                <img src="images/avatar-3.svg" alt="" width="48" height="48">
+                <p><strong>Paul Ekwalla</strong> Owner, Ekwalla Prints</p>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
       </section>
     </main>
 

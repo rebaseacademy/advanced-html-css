@@ -1103,3 +1103,121 @@ main {
   content: " ✓";
   color: var(--color-accent);
 }
+
+/* ==================================================
+   Step 7: Scroll snap, focus styles and final touches
+   ================================================== */
+
+/* Testimonials: a row you scroll sideways. Each slide snaps into place */
+.testimonials {
+  padding-top: var(--space-xl);
+}
+
+.carousel {
+  display: grid;
+  grid-auto-columns: min(85%, 28rem);
+  grid-auto-flow: column;
+  gap: var(--space-m);
+  margin: 0;
+  padding: var(--space-xs) var(--space-xs) var(--space-m);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+
+  > li {
+    scroll-snap-align: start;
+  }
+}
+
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  margin: 0;
+  padding: var(--space-m);
+  border: var(--border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+
+  blockquote {
+    position: relative;
+    margin: 0 0 var(--space-m);
+    padding-top: 2.5rem;
+    font-size: 1.125rem;
+
+    /* A big decorative quote mark */
+    &::before {
+      content: "“";
+      position: absolute;
+      top: -0.5rem;
+      left: 0;
+      font-family: var(--font-heading);
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--color-accent);
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    font-size: var(--text-small);
+
+    img {
+      border-radius: 50%;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    strong {
+      display: block;
+      font-size: 1rem;
+    }
+  }
+}
+
+/* Skip link: waits above the screen until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  top: var(--space-s);
+  left: var(--space-s);
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border: var(--border);
+  border-radius: 0.5rem;
+  background-color: var(--color-highlight);
+  color: var(--color-ink);
+  font-weight: 700;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+/* One clear focus ring for every link, button, card and carousel */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* On the green back of a card, a green ring would disappear */
+.card-back :focus-visible {
+  outline-color: var(--color-on-accent);
+}
+
+/* Bonus: pages fade into each other (Chrome and Safari; others just switch) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
