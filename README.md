@@ -4,6 +4,8 @@ The reference code for the **Advanced HTML & CSS** class at Rebase Code Camp.
 In class, students build a four-page portfolio site (Home, About, Projects and
 Contact) with HTML and CSS only. There is no JavaScript.
 
+**Live site:** <https://rebaseacademy.github.io/advanced-html-css/>
+
 ## What's in here
 
 - `starter/` is the project students start from: the four HTML pages, already
