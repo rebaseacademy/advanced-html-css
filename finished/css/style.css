@@ -196,3 +196,163 @@ main {
     color: var(--color-ink);
   }
 }
+
+/* Home: hero */
+.hero {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+.eyebrow {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.hero mark {
+  padding: 0 0.1em;
+  border-radius: 0.2em;
+  background-color: var(--color-highlight);
+  color: inherit;
+}
+
+.hero-intro {
+  max-width: 34rem;
+  font-size: 1.25rem;
+  color: var(--color-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-l);
+}
+
+.intro {
+  max-width: 44rem;
+  padding-top: var(--space-xl);
+}
+
+/* Buttons */
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: var(--border);
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.button-ghost {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+/* ==================================================
+   Step 1: Pseudo-elements
+   ================================================== */
+
+/* Underline under the nav links */
+.site-nav a {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -0.25rem;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    border-radius: 3px;
+    background-color: var(--color-accent);
+    opacity: 0;
+  }
+
+  &:hover::after,
+  &[aria-current="page"]::after {
+    opacity: 1;
+  }
+}
+
+/* Blob behind the photo. An <img> can't have ::before, so we use its wrapper */
+.hero-photo {
+  position: relative;
+  width: 80%;
+  max-width: 24rem;
+  margin: 0 auto;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -2rem -2rem 3rem 3rem;
+    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+    background-color: var(--color-highlight);
+  }
+
+  img {
+    position: relative;
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+}
+
+/* "Open to work" badge with a green dot */
+.badge {
+  position: absolute;
+  bottom: 1.5rem;
+  left: -1rem;
+  margin: 0;
+  padding: 0.4rem 1rem;
+  border: var(--border);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--color-ink);
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+  }
+}
+
+/* An arrow added with text content */
+.text-link {
+  font-weight: 700;
+
+  &::after {
+    content: " →";
+  }
+}
+
+/* Big first letter */
+.drop-cap::first-letter {
+  float: left;
+  margin: 0.1em 0.12em 0 0;
+  font-family: var(--font-heading);
+  font-size: 3.6em;
+  font-weight: 800;
+  line-height: 0.8;
+  color: var(--color-accent);
+}
+
+/* Colours of selected text */
+::selection {
+  background-color: var(--color-highlight);
+  color: var(--color-ink);
+}
