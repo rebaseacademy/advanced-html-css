@@ -11,6 +11,9 @@ Contact) with HTML and CSS only. There is no JavaScript.
 - `starter/` is the project students start from: the four HTML pages, already
   linked to an empty style sheet, the placeholder images and the lint setup.
 - `finished/` is the finished site, with all its files.
+- `course/` holds the instructor materials: the tutorial (`tutorial.pdf` and
+  `tutorial.md`), the project brief, the review checklist and the scripts that
+  build and test them. See `course/README.md`.
 
 ## Start the class
 

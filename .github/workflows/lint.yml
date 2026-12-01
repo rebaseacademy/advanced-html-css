@@ -42,3 +42,7 @@ jobs:
           VALIDATE_JSON_PRETTIER: false
           # Skip node_modules and anything else in .gitignore
           IGNORE_GITIGNORED_FILES: true
+          # The tutorial is generated from tutorial.src.md, whose @@ lines
+          # are build instructions, not Markdown. tools/check_snippets.py
+          # checks the tutorial instead.
+          FILTER_REGEX_EXCLUDE: (^|/)course/tutorial(\.src)?\.md$

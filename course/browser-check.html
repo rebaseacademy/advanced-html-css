@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Browser check | Advanced HTML &amp; CSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Poppins:wght@700&display=swap"
+      rel="stylesheet"
+    >
+    <style>
+    :root {
+      --orange: #f7941d;
+      --purple: #662d91;
+      --ink: #1d1626;
+      --paper: #fffaf3;
+      --good: #1f7a4c;
+      --bad: #b3261e;
+    }
+
+    body {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--paper);
+    }
+
+    h1,
+    h2 {
+      font-family: Poppins, system-ui, sans-serif;
+      line-height: 1.2;
+      color: var(--purple);
+    }
+
+    .brand {
+      margin: 0;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #e6dccd;
+    }
+
+    /* Every check shows ❌ until the browser proves it can do it */
+    .yes {
+      display: none;
+      color: var(--good);
+    }
+
+    .no {
+      color: var(--bad);
+    }
+
+    .nesting {
+      & .yes {
+        display: inline;
+      }
+
+      & .no {
+        display: none;
+      }
+    }
+
+    @supports selector(:has(*)) {
+      .has .yes {
+        display: inline;
+      }
+
+      .has .no {
+        display: none;
+      }
+    }
+
+    @supports selector(:user-invalid) {
+      .user-invalid .yes {
+        display: inline;
+      }
+
+      .user-invalid .no {
+        display: none;
+      }
+    }
+
+    @supports selector(:popover-open) {
+      .popover .yes {
+        display: inline;
+      }
+
+      .popover .no {
+        display: none;
+      }
+    }
+
+    @supports (scroll-snap-type: x mandatory) {
+      .snap .yes {
+        display: inline;
+      }
+
+      .snap .no {
+        display: none;
+      }
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      border: 2px solid var(--purple);
+      border-radius: 999px;
+      background-color: var(--orange);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    [popover],
+    dialog {
+      padding: 1.5rem;
+      border: 2px solid var(--purple);
+      border-radius: 1rem;
+    }
+
+    details {
+      margin-bottom: 0.5rem;
+    }
+    </style>
+  </head>
+  <body>
+    <p class="brand">Rebase Code Camp · Advanced HTML &amp; CSS</p>
+    <h1>Is my browser ready?</h1>
+    <p>
+      Open this page in the browser you'll use in class. Every line should show
+      ✅. If you see ❌, update your browser: you need Chrome 135, Firefox 144
+      or Safari 26.2, or newer. If your computer can't update, tell your
+      instructor before class.
+    </p>
+
+    <h2>1. Automatic checks</h2>
+    <ul>
+      <li class="nesting">
+        <span class="yes">✅</span><span class="no">❌</span>
+        CSS nesting
+      </li>
+      <li class="has">
+        <span class="yes">✅</span><span class="no">❌</span>
+        The
+        <code>:has()</code>
+        selector
+      </li>
+      <li class="user-invalid">
+        <span class="yes">✅</span><span class="no">❌</span>
+        <code>:user-invalid</code>
+        for forms
+      </li>
+      <li class="popover">
+        <span class="yes">✅</span><span class="no">❌</span>
+        Popovers
+      </li>
+      <li class="snap">
+        <span class="yes">✅</span><span class="no">❌</span>
+        Scroll snap
+      </li>
+    </ul>
+
+    <h2>2. Click to check</h2>
+    <p>
+      Click each button. If a box opens that says ✅, it works. If nothing
+      happens, your browser is too old. When both buttons work, your browser
+      also has everything else we use in class.
+    </p>
+    <p>
+      <button type="button" commandfor="popover-test" command="toggle-popover">
+        Test the menu button
+      </button>
+    </p>
+    <div id="popover-test" popover>
+      ✅ Menu buttons work. Press Esc or click outside to close.
+    </div>
+    <p>
+      <button type="button" commandfor="dialog-test" command="show-modal">
+        Test the pop-up window
+      </button>
+    </p>
+    <dialog id="dialog-test" aria-label="Test window">
+      <p>✅ Pop-up windows work.</p>
+      <button type="button" commandfor="dialog-test" command="close">
+        Close
+      </button>
+    </dialog>
+
+    <h2>3. One last check</h2>
+    <p>
+      Open the first question below, then the second. If the first one closes by
+      itself, ✅ it works.
+    </p>
+    <details name="check" open>
+      <summary>First question</summary>
+      <p>Now open the second one.</p>
+    </details>
+    <details name="check">
+      <summary>Second question</summary>
+      <p>Did the first one close? Then you're ready. See you in class!</p>
+    </details>
+  </body>
+</html>
